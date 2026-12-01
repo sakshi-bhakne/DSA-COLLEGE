@@ -106,6 +106,43 @@ class BST:
         left_height = self.tree_height(node.left)
         right_height = self.tree_height(node.right)
         return 1 + max(left_height,right_height)
+    
+    def delete_node(self,root,key):
+        if root is None:
+            return None
+
+        if key < root.data:
+            root.left = self.delete_node(root.left,key)
+
+        elif key > root.data:
+            root.right = self.delete_node(root.right,key)
+
+        else:
+            # Case 1: No child
+            if root.left is None and root.right is None:
+                return None
+
+            # Case 2: Only right child
+            elif root.left is None:
+                return root.right
+
+            # Case 2: Only left child
+            elif root.right is None:
+                return root.left
+
+            # Case 3: Two children
+            else:
+                current = root.right
+
+                while current.left is not None:
+                    current = current.left
+
+                root.data = current.data
+
+                root.right = self.delete_node(root.right,current.data)
+
+        return root
+
 
 
        
@@ -148,3 +185,11 @@ print("leaf_nodes_count: ",b1.count_leaf_node(b1.root))
 print("non leaf nodes : ",b1.non_leaf_nodes(b1.root))
 
 print("tree height: ",b1.tree_height(b1.root))
+
+print("\nBefore deleting:")
+b1.inorder(b1.root)
+
+b1.root = b1.delete_node(b1.root,45)
+
+print("\nAfter deleting 45:")
+b1.inorder(b1.root)
